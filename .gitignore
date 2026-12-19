@@ -6,6 +6,10 @@ glibc-*/
 ncurses-*/
 nano-*/
 util-linux-*/
+iproute2-*/
+dnsmasq-*/
+openssl-*/
+curl-*/
 build/
 mnt/
 iso_staging/
