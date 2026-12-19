@@ -1,0 +1,15 @@
+linux/
+root/
+bash-*/
+coreutils-*/
+glibc-*/
+ncurses-*/
+nano-*/
+util-linux-*/
+build/
+mnt/
+iso_staging/
+iso_root/
+*.img
+*.iso
+*.tar.*
