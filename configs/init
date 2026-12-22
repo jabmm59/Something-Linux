@@ -1,13 +1,37 @@
 #!/bin/sh
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export HOME=/root
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
-export PATH=/usr/bin:/usr/sbin:/bin:/sbin
+mount -t tmpfs tmpfs /run 2>/dev/null || true
 
-ip link set lo up
-ip link set eth0 up
-ip addr add 10.0.2.15/24 dev eth0
-ip route add 10.0.2.2 dev eth0
-ip route add default via 10.0.2.2 dev eth0
-dnsmasq -u root
+mkdir -p /dev/pts /run
+mount -t devpts devpts /dev/pts 2>/dev/null || true
 
+echo "Something Linux v0.2 - network recovery"
+ip link set lo up 2>/dev/null || true
+
+# QEMU user-mode networking (e1000): use the actual interface name.
+IFACE=""
+for path in /sys/class/net/*; do
+    name="${path##*/}"
+    [ "$name" = "lo" ] && continue
+    IFACE="$name"
+    break
+done
+
+if [ -n "$IFACE" ]; then
+    ip link set "$IFACE" up
+    ip addr flush dev "$IFACE"
+    ip addr add 10.0.2.15/24 dev "$IFACE"
+    ip route replace 10.0.2.0/24 dev "$IFACE"
+    ip route replace default via 10.0.2.2 dev "$IFACE"
+    echo "nameserver 10.0.2.3" > /etc/resolv.conf
+    echo "Network configured on $IFACE (QEMU user network)"
+else
+    echo "No Ethernet interface found; check the kernel driver/configuration."
+fi
+
+echo "Type 'curl https://example.com' to test HTTPS."
 exec /bin/bash
