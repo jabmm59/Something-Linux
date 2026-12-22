@@ -148,7 +148,8 @@ echo "=== 11. Curl com HTTPS/OpenSSL ==="
 (
   cd "$SOURCES/curl-$CURL_VER"
   PKG_CONFIG_PATH="$ROOTFS/usr/lib/pkgconfig:$ROOTFS/usr/lib64/pkgconfig" \
-    ./configure --prefix=/usr --with-openssl --disable-static
+  CPPFLAGS="-I$ROOTFS/usr/include" LDFLAGS="-L$ROOTFS/usr/lib -L$ROOTFS/usr/lib64 -Wl,-rpath-link,$ROOTFS/usr/lib -Wl,-rpath-link,$ROOTFS/usr/lib64" \
+    ./configure --prefix=/usr --with-openssl="$ROOTFS/usr" --disable-static
   make -j"$JOBS"
   make DESTDIR="$ROOTFS" install
 )
