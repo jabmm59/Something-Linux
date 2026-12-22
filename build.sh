@@ -6,6 +6,9 @@ set -Eeuo pipefail
 WORKDIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$WORKDIR"
 JOBS="${JOBS:-$(nproc)}"
+# Bash 5.2 uses pre-C23 empty-parameter-list declarations.
+# Keep the GNU userland sources on GNU C17 with newer GCC releases.
+export CFLAGS="${CFLAGS:--g -O2} -std=gnu17"
 ROOTFS="$WORKDIR/root"
 SOURCES="$WORKDIR/sources"
 
@@ -184,7 +187,7 @@ done
 ldconfig -r "$ROOTFS" /lib64 /usr/lib64 /usr/lib || true
 
 echo "=== 15. Gerando initramfs e ISO ==="
-mkdir -p "$WORKDIR/iso_root/boot/grub"
+mkdir -p "$WORKDIR/iso_staging" "$WORKDIR/iso_root/boot/grub"
 cp -a "$ROOTFS/." "$WORKDIR/iso_staging/"
 rm -f "$WORKDIR/iso_staging/boot/vmlinuz-lfn"
 ln -sfn sbin/init "$WORKDIR/iso_staging/init"
