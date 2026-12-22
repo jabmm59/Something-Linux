@@ -44,9 +44,11 @@ echo "=== 1. Preparando rootfs ==="
 rm -rf "$ROOTFS" "$WORKDIR/iso_staging" "$WORKDIR/iso_root"
 mkdir -p "$ROOTFS"/{boot,proc,sys,dev,etc,run,tmp,root,home}
 mkdir -p "$ROOTFS"/usr/{bin,sbin,lib,lib64,include,share}
+mkdir -p "$ROOTFS/lib" "$ROOTFS/lib64"
 ln -sfn usr/bin "$ROOTFS/bin"
 ln -sfn usr/sbin "$ROOTFS/sbin"
-ln -sfn usr/lib "$ROOTFS/lib"
+# Keep /lib as a real directory while util-linux installs libmount there.
+# A /lib -> /usr/lib symlink makes util-linux move a file onto itself.
 ln -sfn usr/lib64 "$ROOTFS/lib64"
 chmod 1777 "$ROOTFS/tmp"
 
