@@ -128,7 +128,7 @@ echo "=== 8. Util-linux ==="
 (
   cd "$SOURCES/util-linux-$UTIL_LINUX_VER"
   ./configure --prefix=/usr --disable-all-programs --enable-mount --enable-libmount \
-    --enable-libblkid --enable-libuuid --enable-agetty \\
+    --enable-libblkid --enable-libuuid --enable-agetty \
     --disable-makeinstall-chown --disable-makeinstall-setuid
   make -j"$JOBS"
   make DESTDIR="$ROOTFS" install
