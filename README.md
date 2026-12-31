@@ -1,26 +1,41 @@
-# Something Linux
 
-A minimal, bootable x86_64 Linux distribution built from source following the Linux From Nothing approach.
 
-## Components (v0.1)
-- **Kernel:** Linux 7.4-rc7 (custom minimal `tinyconfig` with TTY, ext4, PCI, ATA/SCSI, and initramfs support)
-- **C Library:** GNU C Library (glibc 2.41)
-- **Userland:** GNU Bash 5.2, GNU Coreutils 9.6, Ncurses 6.5, Util-linux 2.40, GNU Nano 8.3
-- **Bootloader:** GRUB2 (Live ISO / RAM boot)
+## Overview
 
-## Host Dependencies (Arch Linux)
-```bash
-sudo pacman -S --needed base-devel git wget bc bison flex cpio grub libisoburn mtools qemu-full
-```
+The build system creates a minimal Linux system including:
+- Custom kernel configuration
+- BusyBox userland
+- firmware blobs
+- Initramfs
+- SquashFS root filesystem
+- Bootable ISO image
 
-## Building from Scratch
-```bash
-git clone https://github.com/jabmm59/Something-Linux
-cd Something-Linux
-./build.sh
-```
+## Build Process
 
-## Running in QEMU
-```bash
-qemu-system-x86_64 -enable-kvm -cpu host -cdrom something-linux.iso -m 1G
-```
+Run `sudo ./something-linux.sh` to build the complete system. The script uses a step-based approach with caching to avoid recompiling unchanged components.
+
+## Prerequisites
+
+- Root privileges (sudo)
+- Ubuntu/Debian-based system or container
+- Approximately 20GB disk space
+- Network access for downloading sources
+
+## Output
+
+The build produces:
+- `build/something-linux.iso` - Bootable ISO image
+- `build/root/` - Root filesystem image
+- `build/initramfs/` - Initramfs cpio archive
+- `build/linux/` - Kernel source
+- `build/busybox-*/` - BusyBox source and build
+
+## Configuration
+
+Key configuration files:
+- `something-linux.sh` - Main build script
+- `.build-state/` - Build state tracking
+
+## Contributing
+
+See `check-comp.sh` for build status checking and `check-errors.sh` for error diagnosis.
