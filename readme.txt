@@ -1,6 +1,4 @@
-# Something-Linux Build System
-
-This repository contains the build scripts and configuration for Something-Linux, a minimal Linux distribution built from scratch.
+# Something-Linux
 
 ## Overview
 
@@ -41,7 +39,3 @@ Key configuration files:
 ## Contributing
 
 See `check-comp.sh` for build status checking and `check-errors.sh` for error diagnosis.
-
-## License
-
-Refer to individual project licenses (GPLv2 for kernel, etc.).
