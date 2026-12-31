@@ -1,41 +1,78 @@
-# Build artifacts
+# Something-Linux: kernel mínimo + BusyBox + iwd, gera ISO bootável.
+# Inspiração: Maple Circuit - Linux From Nothing
+# https://maplecircuit.dev/others/lfn/linux-from-nothing.html
+
+# OS generated files
+.DS_Store
+.Locker/
+.DocumentRevisions-V1/
+
+# Build artifacts (from ./something-linux.sh build process)
 build/
+*.o
+*.a
+*.so
+*.so.*
+*.exe
+*.out
+
+# Compiled object files
+*.o
+*.lo
+
+# Precompiled headers
+*.gch
+*.pch
+
+# Kernel build artifacts
+.windows
+include/asm
+include/config
+include/generated
+
+# Firmware
+*.fw
+
+# Initramfs
+initramfs/
+
+# SquashFS rootfs
+rootfs.squashfs
+
+# ISO output
+*.iso
+boot/grub/grub.cfg
+
+# Toolchain/copied binaries from host
+usr/bin
+usr/sbin
+usr/lib
+usr/lib64
+usr/libexec
+
+# Firmware from host
+lib/firmware
+usr/lib/firmware
+
+# Module directories
+lib/modules
+
+# Cache files
+*.cache
+*.stamp
+*.hash
 
 # Build state tracking
 .build-state/
 
-# Downloaded source tarballs
-*.tar.bz2
-*.tar.xz
-*.tar.gz
-*.zip
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
 
-# Downloaded git clones (source directories)
-build/linux/
-build/firmware/
-build/busybox-*/
-build/coast-src/
-
-# ISO output
-*.iso
-
-# Generated initramfs
-initramfs/
-
-# Compiler cache and temp files
-.ccache/
-*.o
-*.ko
-
-# IDE/Eclipse/.VS Code
-.vscode/
-.idea/
-
-# OS generated files
-.DS_Store
-*.swp
+# Editor temporary files
 *~
+*#*#*.bak
 
-# Docker/container
-docker-compose.yml
-Dockerfile
+# Git
+.git/

@@ -1,0 +1,56 @@
+# COAST - Universal Package Manager for Something Linux
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.so.*
+*.exe
+*.out
+
+# Compiled object files
+*.o
+*.lo
+
+# Precompiled headers
+*.gch
+*.pch
+
+# Editor temporary files
+*~
+*#*#*.bak
+
+# Generated configuration
+.config
+Makefile
+
+# Output binaries
+bin/coast
+usr/bin/coast
+usr/libexec/coast
+
+# Configuration files (generated at runtime)
+*.conf
+etc/coast.conf
+/etc/coast/coast.conf
+
+# Cache and state
+*.cache
+*.stamp
+.build-state/
+.stamp/
+
+# Packaging
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.zip
+
+# IDE and editor files
+.vscode/
+.idea/
+*.code-workspace
+
+# Git
+.git/
