@@ -15,7 +15,7 @@ sudo pacman -S --needed base-devel git wget bc bison flex cpio grub libisoburn m
 
 ## Building from Scratch
 ```bash
-git clone https://github.com
+git clone https://github.com/jabmm59/Something-Linux
 cd Something-Linux
 ./build.sh
 ```
