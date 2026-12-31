@@ -1,0 +1,41 @@
+# Build artifacts
+build/
+
+# Build state tracking
+.build-state/
+
+# Downloaded source tarballs
+*.tar.bz2
+*.tar.xz
+*.tar.gz
+*.zip
+
+# Downloaded git clones (source directories)
+build/linux/
+build/firmware/
+build/busybox-*/
+build/coast-src/
+
+# ISO output
+*.iso
+
+# Generated initramfs
+initramfs/
+
+# Compiler cache and temp files
+.ccache/
+*.o
+*.ko
+
+# IDE/Eclipse/.VS Code
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+*.swp
+*~
+
+# Docker/container
+docker-compose.yml
+Dockerfile
